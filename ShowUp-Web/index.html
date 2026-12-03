@@ -21,9 +21,8 @@
 html,body{margin:0;background:#0B0B0F}
 body{color:#EDEDF2;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
-.app{width:390px;max-width:100%;margin:0;box-sizing:border-box;padding:28px 16px 32px;display:flex;flex-direction:column;gap:14px;--c0:0ms;--hold:3400ms;--op0:1}
+.app{width:100%;max-width:540px;margin:0 auto;box-sizing:border-box;padding:28px 16px 32px;display:flex;flex-direction:column;gap:14px;--c0:0ms;--hold:3400ms;--op0:1}
 .app.off{--op0:.62}
-@media (min-width:640px){.app{margin:0 auto}}
 .disp{font-family:'Bricolage Grotesque',Geist,sans-serif}
 .haptic{position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 [hidden]{display:none !important}
@@ -100,7 +99,7 @@ body{padding-top:env(safe-area-inset-top)}
 .name{font-size:19px;font-weight:700;letter-spacing:-0.02em}
 .badge{font-size:13px;font-weight:600;line-height:18px;color:var(--c);background:var(--c14);padding:1px 9px;border-radius:999px;opacity:0;transform:scale(.4);transform-origin:left center}
 .card.done .badge{opacity:1;transform:none}
-.desc{font-size:13px;line-height:1.35;color:#A1A1AE}
+.desc{font-size:13px;line-height:1.5;color:#A1A1AE;margin-top:2px}
 
 /* SQ3R reference, tucked into the Study card */
 .sq3r{border-top:1px solid rgba(255,255,255,.07)}
@@ -833,7 +832,7 @@ body{padding-top:env(safe-area-inset-top)}
   function setStage(key, viewW, viewH, originX) {
     var h = HABITS[idxOf(key)], orb = cardEl(key).querySelector('.orbwrap').getBoundingClientRect();
     var sx = orb.left + orb.width / 2, sy = orb.top + orb.height / 2;
-    var tx = originX + 195, ty = Math.round(viewH * 0.3);
+    var tx = originX + Math.round((MODE === 'capture' ? 390 : app.getBoundingClientRect().width) / 2), ty = Math.round(viewH * 0.3);
     stage.setAttribute('style', colorVars(h.color) + ';--sx:' + sx + 'px;--sy:' + sy + 'px;--tx:' + tx + 'px;--ty:' + ty +
       'px;--hx:' + (tx - sx) + 'px;--hy:' + (ty - sy) + 'px');
     var idx = idxOf(key), c = count(), n = now(), wdays = '';
