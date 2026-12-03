@@ -27,10 +27,10 @@ It runs in the browser on a phone or a laptop, installs to the home screen as a 
 
 | Habit | Daily target |
 |---|---|
-| **Study** | At least 1 hour, using the SQ3R method |
-| **Read** | At least 20 pages |
-| **Wake Early** | Devices off at 21:00 · asleep by 22:00 · up at 05:00 |
-| **P** | A private check-in, intentionally left unlabeled, confirmed before devices go off |
+| **Study** | Study for 2 hours at 09:00 at my desk |
+| **Read** | Read at least 20 pages at 21:00 in bed, then do skincare and go straight to sleep |
+| **Wake Early** | Wake up by 08:00, then immediately drink water and shower |
+| **English** | Practice English for 30 minutes at 17:00 at my desk, then shower |
 
 ## Features
 
@@ -124,7 +124,7 @@ One row per habit per local calendar day:
 ```sql
 checkins (
   user_id    uuid  default auth.uid(),
-  habit      text  check (habit in ('study', 'read', 'wake', 'p')),
+  habit      text  check (habit in ('study', 'read', 'wake', 'english')),
   day        date,
   created_at timestamptz,
   primary key (user_id, habit, day)

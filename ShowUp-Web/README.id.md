@@ -27,10 +27,10 @@ ShowUp berjalan di browser HP maupun laptop, dapat dipasang di Home Screen sebag
 
 | Kebiasaan | Target harian |
 |---|---|
-| **Study** | Minimal 1 jam dengan metode SQ3R |
-| **Read** | Minimal 20 halaman |
-| **Wake Early** | Gadget off 21.00 · tidur 22.00 · bangun 05.00 |
-| **P** | Check-in pribadi yang sengaja tidak diberi keterangan, dikonfirmasi sebelum gadget off |
+| **Study** | Aku akan belajar selama 2 jam pukul 09.00 pagi di meja kos |
+| **Read** | Aku akan membaca buku minimal 20 halaman pukul 21.00 malam di bedku, setelah membaca buku aku langsung skincare-an dan langsung tidur |
+| **Wake Early** | Aku akan bangun maksimal pukul 08.00 pagi. Setelah bangun, aku langsung minum dan setelah minum aku langsung mandi |
+| **English** | Aku akan latihan bahasa Inggris selama 30 menit pukul 17.00 sore di mejaku, setelah itu aku langsung mandi |
 
 ## Fitur
 
@@ -124,7 +124,7 @@ Satu baris untuk setiap kebiasaan per hari kalender lokal:
 ```sql
 checkins (
   user_id    uuid  default auth.uid(),
-  habit      text  check (habit in ('study', 'read', 'wake', 'p')),
+  habit      text  check (habit in ('study', 'read', 'wake', 'english')),
   day        date,
   created_at timestamptz,
   primary key (user_id, habit, day)

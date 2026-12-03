@@ -3,7 +3,7 @@
 
 create table if not exists public.checkins (
   user_id    uuid        not null default auth.uid() references auth.users (id) on delete cascade,
-  habit      text        not null check (habit in ('study', 'read', 'wake', 'p')),
+  habit      text        not null check (habit in ('study', 'read', 'wake', 'english')),
   day        date        not null,
   created_at timestamptz not null default now(),
   primary key (user_id, habit, day)
