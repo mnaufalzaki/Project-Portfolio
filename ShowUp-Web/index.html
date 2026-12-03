@@ -95,8 +95,9 @@ body{padding-top:env(safe-area-inset-top)}
 .ico{width:40px;height:40px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#1F1F27;color:#8B8B98}
 .card.done .ico{background:var(--c14);color:var(--c)}
 .meta{flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.nm{display:flex;align-items:center;gap:8px}
+.nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .name{font-size:19px;font-weight:700;letter-spacing:-0.02em}
+.time{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;font-weight:600;line-height:18px;color:#A1A1AE;background:rgba(255,255,255,.06);padding:1px 8px;border-radius:999px;font-variant-numeric:tabular-nums;flex-shrink:0}
 .badge{font-size:13px;font-weight:600;line-height:18px;color:var(--c);background:var(--c14);padding:1px 9px;border-radius:999px;opacity:0;transform:scale(.4);transform-origin:left center}
 .card.done .badge{opacity:1;transform:none}
 .desc{font-size:13px;line-height:1.5;color:#A1A1AE;margin-top:2px}
@@ -472,13 +473,13 @@ body{padding-top:env(safe-area-inset-top)}
 (function () {
   'use strict';
   var HABITS = [
-    { key: 'study', name: 'Study', desc: 'Aku akan belajar selama 2 jam pukul 09.00 pagi di meja kos', p: 0.74, color: '#A78BFA',
+    { key: 'study', name: 'Study', time: '09.00', desc: 'Aku akan belajar selama 2 jam pukul 09.00 pagi di meja kos', p: 0.74, color: '#A78BFA',
       icon: 'M22 10 12 5 2 10l10 5 10-5Z M6 12v5c3 3 9 3 12 0v-5' },
-    { key: 'read', name: 'Read', desc: 'Aku akan membaca buku minimal 20 halaman pukul 21.00 malam di bedku, setelah membaca buku aku langsung skincare-an dan langsung tidur', p: 0.58, color: '#60A5FA',
+    { key: 'read', name: 'Read', time: '21.00', desc: 'Aku akan membaca buku minimal 20 halaman pukul 21.00 malam di bedku, setelah membaca buku aku langsung skincare-an dan langsung tidur', p: 0.58, color: '#60A5FA',
       icon: 'M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z' },
-    { key: 'wake', name: 'Wake Early', desc: 'Aku akan bangun maksimal pukul 08.00 pagi. Setelah bangun, aku langsung minum dan melipat selimut ku setelah itu aku langsung mandi', p: 0.64, color: '#FB923C',
+    { key: 'wake', name: 'Wake Early', time: '08.00', desc: 'Aku akan bangun maksimal pukul 08.00 pagi. Setelah bangun, aku langsung minum dan melipat selimut ku setelah itu aku langsung mandi', p: 0.64, color: '#FB923C',
       icon: 'M12 2v6 M4.93 10.93l1.41 1.41 M2 18h2 M20 18h2 M19.07 10.93l-1.41 1.41 M22 22H2 M16 18a4 4 0 0 0-8 0 M8 6l4-4 4 4' },
-    { key: 'english', name: 'English', desc: 'Aku akan latihan bahasa Inggris selama 30 menit pukul 17.00 sore di mejaku, setelah itu aku langsung mandi', p: 0.86, color: '#2DD4BF',
+    { key: 'english', name: 'English', time: '17.00', desc: 'Aku akan latihan bahasa Inggris selama 30 menit pukul 17.00 sore di mejaku, setelah itu aku langsung mandi', p: 0.86, color: '#2DD4BF',
       icon: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z' }
   ];
   /* HOLD: how long the circle must be held to check in — one constant drives CSS, JS, haptics and capture */
@@ -775,7 +776,7 @@ body{padding-top:env(safe-area-inset-top)}
       return '<section class="card" data-key="' + h.key + '" style="' + colorVars(h.color) + '">' +
         '<div class="head">' +
           '<div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + h.icon + '"/></svg></div>' +
-          '<div class="meta"><div class="nm"><span class="name disp">' + h.name + '</span><span class="badge">Selesai</span></div>' +
+          '<div class="meta"><div class="nm"><span class="name disp">' + h.name + '</span>' + (h.time ? '<span class="time">' + h.time + '</span>' : '') + '<span class="badge">Selesai</span></div>' +
           '<div class="desc">' + h.desc + '</div></div>' +
           '<div class="orbwrap"><span class="slot"></span><span class="gather">' + GATHER + '</span>' +
             '<button class="hold" type="button">' +
