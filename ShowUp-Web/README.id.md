@@ -29,7 +29,7 @@ ShowUp berjalan di browser HP maupun laptop, dapat dipasang di Home Screen sebag
 |---|---|
 | **Study** | Blok fokus 90 menit pukul 09.30 (atau 14.00). Hari capek cukup 45 menit, yang penting muncul. |
 | **Read** | Baca buku 10-20 halaman saat wind-down sebelum tidur (00.00). Hari capek cukup 5 halaman. |
-| **Wake** | Bangun 07.30-08.00, kena cahaya matahari 10 menit, minum air, lalu langsung sarapan. |
+| **Wake** | Bangun 07.30-08.00, kena cahaya matahari 10 menit, minum air putih, lalu rapikan diri (sarapan opsional). |
 | **English** | Latihan bahasa Inggris 20-30 menit sore (16.00) biar tetap aktif dan menjauh dari kasur. |
 
 ## Fitur
