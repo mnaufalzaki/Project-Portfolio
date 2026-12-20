@@ -47,9 +47,14 @@ body{padding-top:env(safe-area-inset-top)}
 .sync.warn{color:#FDBA74}
 
 /* header */
-.top{display:flex;align-items:flex-end;justify-content:space-between;padding:0 4px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;padding:0 4px;gap:12px}
 .brand{font-size:34px;font-weight:800;letter-spacing:-0.04em;line-height:1}
-.date{font-size:13px;color:#8B8B98;padding-bottom:4px}
+.top-r{display:flex;align-items:center;gap:8px;padding-bottom:3px}
+.date{font-size:13px;color:#8B8B98}
+.sndbtn{width:30px;height:30px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:#14141A;color:#A1A1AE;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:color 160ms,border-color 160ms,background 160ms}
+.sndbtn:hover{color:#EDEDF2;border-color:rgba(255,255,255,.18)}
+.sndbtn.muted{color:#5A5A66;border-color:rgba(255,255,255,.05);background:#101015}
+.sndbtn:focus-visible{outline:2px solid #EDEDF2;outline-offset:2px}
 
 /* countdown */
 .cd{border-radius:22px;padding:18px 18px 16px;background:#14141A;border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:6px;transition:background 400ms,border-color 400ms}
@@ -105,9 +110,16 @@ body{padding-top:env(safe-area-inset-top)}
 /* aturan praktis */
 .rules{border-radius:22px;background:#14141A;border:1px solid rgba(255,255,255,.06);padding:16px;display:flex;flex-direction:column;gap:12px}
 .rules h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-0.01em}
-.rules ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.rules li{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.4;color:#C9C9D3}
-.rules .rt{flex-shrink:0;min-width:56px;text-align:center;font-weight:700;font-size:13px;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#EDEDF2;background:rgba(255,255,255,.07);padding:3px 8px;border-radius:999px}
+.rules ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.rules li{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.38;color:#B4B4BF;padding:4px 6px;margin:0 -6px;border-radius:10px;transition:background 200ms,color 200ms}
+.rules li.now{background:rgba(255,255,255,.045);color:#F4F4F7}
+.rules li.now .rt{background:rgba(134,239,172,.16);color:#86EFAC;border-color:rgba(134,239,172,.3)}
+.rules .rt{flex-shrink:0;min-width:52px;text-align:center;font-weight:700;font-size:12px;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#EDEDF2;background:rgba(255,255,255,.06);border:1px solid transparent;padding:3px 7px;border-radius:999px}
+.rules .r-txt{flex:1;min-width:0}
+.rules .r-note{display:block;font-size:11.5px;color:#787886;margin-top:1px}
+.rules li.now .r-note{color:#A1A1AE}
+.rules-foot{margin:0;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;line-height:1.45;color:#8B8B98}
+.rules-foot strong{color:#C9C9D3;font-weight:600}
 
 /* SQ3R reference, tucked into the Study card */
 .sq3r{border-top:1px solid rgba(255,255,255,.07)}
@@ -143,16 +155,38 @@ body{padding-top:env(safe-area-inset-top)}
 @keyframes ghostoff{0%,100%{opacity:0}}
 .card.done .chk{opacity:1}
 
-.grid{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:14px;gap:4px;justify-content:space-between}
-.cell{width:14px;height:14px;border-radius:4px;background:#1B1B23;box-sizing:border-box;border:1.5px solid transparent}
-.cell.future{background:transparent}
-.cell.on{background:var(--c40)}
-.card.done .cell.on{background:var(--c88)}
-.cell.today{position:relative;z-index:2;background:transparent;border-style:dashed;border-color:var(--c)}
-.card.done .cell.today{background:var(--c);border-color:transparent;box-shadow:0 0 12px var(--c75)}
+/* dense heatmap tray */
+.hm-wrap{position:relative;min-width:0;max-width:100%;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:9px 10px 10px;display:flex;flex-direction:column;gap:4px}
+.hm-top{display:grid;grid-template-columns:12px minmax(0,1fr);gap:6px;align-items:end;min-width:0}
+.hm-months{display:grid;grid-template-columns:repeat(var(--w,26),minmax(0,1fr));gap:3px;min-width:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:9.5px;line-height:1.2;color:#6E6E7A;letter-spacing:.01em;min-height:12px}
+.hm-months span{min-width:0;white-space:nowrap;overflow:visible;pointer-events:none}
+.hm-body{display:grid;grid-template-columns:12px minmax(0,1fr);gap:6px;align-items:stretch;min-width:0}
+.hm-days{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));gap:3px;font-family:'Geist Mono',ui-monospace,monospace;font-size:8.5px;color:#5A5A66;text-align:center;align-items:center;line-height:1;user-select:none}
+.grid{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));grid-template-columns:repeat(var(--w,26),minmax(0,1fr));grid-auto-flow:column;gap:3px;min-width:0}
+.cell{width:100%;min-width:0;aspect-ratio:1/1;border-radius:3px;background:#1D1D26;box-sizing:border-box;border:1px solid transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.025);cursor:pointer;transition:transform 120ms ease-out,filter 120ms ease-out}
+.cell.future{background:transparent;box-shadow:none;pointer-events:none}
+.cell.on{background:var(--c45);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.card.done .cell.on{background:var(--c88);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.cell.today{position:relative;z-index:2;background:rgba(255,255,255,.02);border-style:dashed;border-color:var(--c);box-shadow:none}
+.card.done .cell.today{background:var(--c);border-color:transparent;box-shadow:0 0 10px var(--c75),inset 0 1px 0 rgba(255,255,255,.32)}
+.cell:not(.future):hover{transform:scale(1.28);z-index:4;filter:brightness(1.18)}
+.cell.picked{outline:1.5px solid #EDEDF2;outline-offset:1px;z-index:5}
+.hm-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;font-size:11px;color:#6E6E7A;font-variant-numeric:tabular-nums}
+.hm-tip{color:#C9C9D3;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:14px}
+.hm-legend{display:flex;align-items:center;gap:4px;flex-shrink:0;color:#6E6E7A}
+.hm-sw{width:8px;height:8px;border-radius:2px;background:#1D1D26;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.hm-sw.on{background:var(--c45);box-shadow:none}
+.card.done .hm-sw.on{background:var(--c88)}
+@media (max-width:440px){
+  .hm-wrap{padding:8px 8px 8px}
+  .hm-months,.hm-days,.grid{gap:2.5px}
+  .cell{border-radius:2.5px}
+  .hm-months{font-size:9px}
+}
 
-.foot{display:flex;align-items:center;justify-content:space-between;margin:-6px -8px -8px 0}
-.foot span{font-size:12px;color:#6E6E7A}
+.foot{display:flex;align-items:center;justify-content:space-between;margin:-6px -8px -8px 0;gap:8px}
+.foot span{font-size:12px;color:#787886;font-variant-numeric:tabular-nums}
+.foot strong{color:#C9C9D3;font-weight:600}
 .iconbtn{width:44px;height:32px;border-radius:999px;border:0;background:transparent;color:#8B8B98;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .iconbtn:hover{background:rgba(255,255,255,.06);color:#EDEDF2}
 .iconbtn:focus-visible,.ghost:focus-visible{outline:2px solid #EDEDF2;outline-offset:2px}
@@ -163,6 +197,7 @@ body{padding-top:env(safe-area-inset-top)}
 .ghost.danger{color:#FCA5A5;border-color:rgba(248,113,113,.4)}
 
 .bottom{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px}
+.bottom-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .hint{font-size:12px;color:#6E6E7A}
 .confirm{display:flex;align-items:center;gap:8px;font-size:13px;color:#C9C9D3}
 
@@ -367,11 +402,11 @@ body{padding-top:env(safe-area-inset-top)}
 .card.celebrating .ico{animation:flipIco 400ms linear var(--c0) both}
 @keyframes flipIco{0%{background:#1F1F27;color:#8B8B98;animation-timing-function:step-end}75%,100%{background:var(--c14);color:var(--c)}}
 .card.celebrating .cell.on{animation:flipCell 400ms linear var(--c0) both,echoCell 360ms ease-out calc(var(--c0) + 3140ms + var(--wd, 0ms))}
-@keyframes flipCell{0%{background:var(--c40);animation-timing-function:step-end}75%,100%{background:var(--c88)}}
-@keyframes echoCell{0%{background:var(--c88);transform:none}45%{background:var(--c);transform:scale(1.18)}100%{background:var(--c88);transform:none}}
+@keyframes flipCell{0%{background:var(--c45);animation-timing-function:step-end}75%,100%{background:var(--c88)}}
+@keyframes echoCell{0%{background:var(--c88);transform:none}45%{background:var(--c);transform:scale(1.22)}100%{background:var(--c88);transform:none}}
 .card.celebrating .cell.today{animation:flipToday 400ms linear var(--c0) both,echoToday 420ms ease-in-out calc(var(--c0) + 3220ms)}
-@keyframes flipToday{0%{background:transparent;border-color:var(--c);box-shadow:0 0 0 transparent;animation-timing-function:step-end}75%,100%{background:var(--c);border-color:transparent;box-shadow:0 0 12px var(--c75)}}
-@keyframes echoToday{0%{transform:none;background:var(--c);border-color:transparent;box-shadow:0 0 12px var(--c75)}45%{transform:scale(1.7);background:var(--c);border-color:transparent;box-shadow:0 0 20px 3px var(--c75)}100%{transform:none;background:var(--c);border-color:transparent;box-shadow:0 0 12px var(--c75)}}
+@keyframes flipToday{0%{background:rgba(255,255,255,.02);border-color:var(--c);box-shadow:0 0 0 transparent;animation-timing-function:step-end}75%,100%{background:var(--c);border-color:transparent;box-shadow:0 0 10px var(--c75),inset 0 1px 0 rgba(255,255,255,.32)}}
+@keyframes echoToday{0%{transform:none;background:var(--c);border-color:transparent;box-shadow:0 0 10px var(--c75)}45%{transform:scale(1.65);background:var(--c);border-color:transparent;box-shadow:0 0 18px 3px var(--c75)}100%{transform:none;background:var(--c);border-color:transparent;box-shadow:0 0 10px var(--c75)}}
 .app.celebrating .roll>.old,.app.celebrating .cd-sub>.old{animation:flipOut 400ms linear var(--c0) both}
 .app.celebrating .roll>.new,.app.celebrating .cd-sub>.new{animation:flipIn 400ms linear var(--c0) both}
 @keyframes flipOut{0%{opacity:1;animation-timing-function:step-end}75%,100%{opacity:0}}
@@ -421,7 +456,10 @@ body{padding-top:env(safe-area-inset-top)}
 <main class="app" id="app">
   <div class="top">
     <div class="brand disp">ShowUp</div>
-    <div class="date" id="date"></div>
+    <div class="top-r">
+      <div class="date" id="date"></div>
+      <button class="sndbtn" type="button" id="sndBtn" aria-label="Suara efek aktif" title="Toggle suara efek"></button>
+    </div>
   </div>
 
   <section class="cd" id="cd" data-tone="calm" aria-live="polite">
@@ -434,20 +472,23 @@ body{padding-top:env(safe-area-inset-top)}
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#86EFAC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4.4 0-8-2.7-8-6 0-1.8 1-3.4 2.6-4.5A3 3 0 1 1 11 6.2c.3 0 .7-.2 1-.2s.7.1 1 .2a3 3 0 1 1 4.4 3.3C19 10.6 20 12.2 20 14c0 3.3-3.6 6-8 6Z M9 14.5c1.6 1 4.4 1 6 0"/></svg>
     <div style="display:flex;flex-direction:column;gap:1px">
       <div class="frog-t disp">Eat the Frog first.</div>
-      <div class="frog-s">Kerjakan yang paling berat duluan.</div>
+      <div class="frog-s">Kerjakan yang paling berat di jam emasmu (09.30 / 14.00).</div>
     </div>
   </div>
 
   <section class="rules" aria-label="Aturan praktis">
     <h2 class="disp">Aturan praktis</h2>
-    <ul>
-      <li><span class="rt">06.00</span>Bangun</li>
-      <li><span class="rt">08.00</span>Belajar</li>
-      <li><span class="rt">13.00</span>Makan siang maksimal</li>
-      <li><span class="rt">19.30</span>Makan malam maksimal</li>
-      <li><span class="rt">22.00</span>Layar mati</li>
-      <li><span class="rt">23.00</span>Tidur</li>
+    <ul id="rulesList">
+      <li data-from="450" data-to="480"><span class="rt">07.30</span><span class="r-txt">Bangun + cahaya matahari<span class="r-note">Target 07.30-08.00, 10 mnt kena terang & minum air</span></span></li>
+      <li data-from="480" data-to="570"><span class="rt">08.00</span><span class="r-txt">Sarapan & pemanasan ringan<span class="r-note">Jangan langsung mikir berat dulu</span></span></li>
+      <li data-from="570" data-to="660"><span class="rt">09.30</span><span class="r-txt">Blok Fokus 1 · 90 mnt<span class="r-note">Opsional geser ke 14.00 · floor hari capek 45 mnt</span></span></li>
+      <li data-from="780" data-to="840"><span class="rt">13.00</span><span class="r-txt">Makan siang · stop kafein 14.00<span class="r-note">Jangan molor lewat jam 14.00</span></span></li>
+      <li data-from="960" data-to="1050"><span class="rt">16.00</span><span class="r-txt">Jangkar anti-kasur<span class="r-note">Stop tidur sore 16-19 · keluar 20-30 mnt</span></span></li>
+      <li data-from="1170" data-to="1200"><span class="rt">19.30</span><span class="r-txt">Makan malam</span></li>
+      <li data-from="1395" data-to="1440"><span class="rt">23.15</span><span class="r-txt">Wind-down<span class="r-note">Redupkan layar, stop scroll cepat</span></span></li>
+      <li data-from="0" data-to="450"><span class="rt">00.00</span><span class="r-txt">Tidur<span class="r-note">Target 00.00-00.30 (7,5 jam tidur)</span></span></li>
     </ul>
+    <p class="rules-foot"><strong>Reset dari 03.00:</strong> stop tidur sore dulu, lalu geser alarm bangun -30 mnt tiap 3 hari. Jangan bolong 2 hari berturut-turut.</p>
   </section>
 
   <div class="prog-wrap">
@@ -462,7 +503,10 @@ body{padding-top:env(safe-area-inset-top)}
 
   <div class="bottom">
     <div class="hint">Tahan lingkaran sampai penuh untuk check-in</div>
-    <div id="resetZone"></div>
+    <div class="bottom-actions">
+      <button class="ghost" type="button" id="testSndBtn" style="color:#A1A1AE">Tes suara</button>
+      <div id="resetZone"></div>
+    </div>
     <div class="sync" id="sync" role="status"></div>
     <button class="linkbtn" type="button" id="logoutBtn" hidden style="align-self:center">Keluar</button>
   </div>
@@ -492,17 +536,18 @@ body{padding-top:env(safe-area-inset-top)}
 (function () {
   'use strict';
   var HABITS = [
-    { key: 'study', name: 'Study', time: '08.00', desc: 'Aku akan belajar selama 2 jam pukul 08.00 pagi di meja kos', p: 0.74, color: '#A78BFA',
+    { key: 'study', name: 'Study', time: '09.30', desc: 'Blok fokus 90 menit pukul 09.30 (atau 14.00). Hari capek cukup 45 menit, yang penting muncul.', p: 0.74, color: '#A78BFA',
       icon: 'M22 10 12 5 2 10l10 5 10-5Z M6 12v5c3 3 9 3 12 0v-5' },
-    { key: 'read', name: 'Read', time: '21.00', desc: 'Aku akan membaca buku minimal 20 halaman pukul 21.00 malam di bedku, setelah membaca buku aku langsung skincare-an dan langsung tidur', p: 0.58, color: '#60A5FA',
+    { key: 'read', name: 'Read', time: '23.15', desc: 'Baca buku 10-20 halaman saat wind-down sebelum tidur (00.00). Hari capek cukup 5 halaman.', p: 0.58, color: '#60A5FA',
       icon: 'M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z' },
-    { key: 'wake', name: 'Wake Early', time: '06.00', desc: 'Aku akan bangun maksimal pukul 06.00 pagi. Setelah bangun, aku langsung minum dan melipat selimut ku setelah itu aku langsung mandi', p: 0.64, color: '#FB923C',
+    { key: 'wake', name: 'Wake', time: '07.30', desc: 'Bangun 07.30-08.00, kena cahaya matahari 10 menit, minum air, lalu langsung sarapan.', p: 0.64, color: '#FB923C',
       icon: 'M12 2v6 M4.93 10.93l1.41 1.41 M2 18h2 M20 18h2 M19.07 10.93l-1.41 1.41 M22 22H2 M16 18a4 4 0 0 0-8 0 M8 6l4-4 4 4' },
-    { key: 'english', name: 'English', time: '17.00', desc: 'Aku akan latihan bahasa Inggris selama 30 menit pukul 17.00 sore di mejaku, setelah itu aku langsung mandi', p: 0.86, color: '#2DD4BF',
+    { key: 'english', name: 'English', time: '16.00', desc: 'Latihan bahasa Inggris 20-30 menit sore (16.00) biar tetap aktif dan menjauh dari kasur.', p: 0.86, color: '#2DD4BF',
       icon: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z' }
   ];
   /* HOLD: how long the circle must be held to check in — one constant drives CSS, JS, haptics and capture */
-  var WEEKS = 18, CIRC = 157.08, HOLD = 3400, KEY_LEAD = 300, CELEBRATION = 3650;
+  var WEEKS = 26, CIRC = 157.08, HOLD = 3400, KEY_LEAD = 300, CELEBRATION = 3650;
+  var SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
   /* specks pulled in toward the button while charging: [x, y start offset, size, white?, start as fraction of HOLD] */
   var GATHER = [[-44, -30, 4, 1, .18], [40, -40, 3, 0, .30], [-38, 34, 3, 0, .42], [46, 22, 4, 1, .54], [-6, -50, 3, 1, .64], [-52, 4, 3, 0, .74]]
     .map(function (g) { return '<span class="gs" style="--x:' + g[0] + 'px;--y:' + g[1] + 'px;--s:' + g[2] + 'px;--b:' + (g[3] ? '#FFFFFF' : 'var(--c45)') + ';--f:' + g[4] + '"></span>'; }).join('');
@@ -727,20 +772,32 @@ body{padding-top:env(safe-area-inset-top)}
     document.addEventListener('visibilitychange', function () { if (!document.hidden) load().then(flush); });
   }
 
-  /* ───────── countdown ───────── */
+  /* ───────── countdown & active rule ───────── */
   function cdInfo() {
     var n = now(), c = count(), pending = HABITS.filter(function (h) { return !S.done[h.key]; }).map(function (h) { return h.name; });
-    var target = new Date(n); target.setHours(22, 0, 0, 0);
+    var target = new Date(n); target.setHours(23, 15, 0, 0);
     var midnight = new Date(n); midnight.setHours(24, 0, 0, 0);
     var off = n >= target;
     app.classList.toggle('off', off);
     if (c === 4) return off
       ? { tone: 'done', label: 'Semua beres hari ini', big: 'Sampai besok.', mono: false, sub: 'Hari berganti dalam ' + fmt(midnight - n) }
-      : { tone: 'done', label: 'Semua beres hari ini', big: fmt(target - n), mono: true, sub: 'Gadget off dalam waktu segitu. Nikmati malamnya.' };
-    if (off) return { tone: 'off', label: 'Sudah lewat 22.00', big: 'Gadget off. Sampai besok.', mono: false, sub: 'Hari berganti dalam ' + fmt(midnight - n) + ' · masih bisa check-in' };
-    if (target - n <= 30 * 60000) return { tone: 'urgent', label: 'Gadget off dalam', big: fmt(target - n), mono: true, sub: joinNames(pending) + ' belum. Sekarang atau besok.' };
-    if (n.getHours() >= 20) return { tone: 'warm', label: 'Gadget off dalam', big: fmt(target - n), mono: true, sub: joinNames(pending) + ' belum.' };
-    return { tone: 'calm', label: 'Gadget off dalam', big: fmt(target - n), mono: true, sub: (4 - c) + ' habit lagi · layar mati 22.00' };
+      : { tone: 'done', label: 'Semua beres hari ini', big: fmt(target - n), mono: true, sub: 'Wind-down dalam waktu segitu. Santai sampai tidur.' };
+    if (off) return { tone: 'off', label: 'Sudah lewat 23.15', big: 'Wind-down. Sampai besok.', mono: false, sub: 'Hari berganti dalam ' + fmt(midnight - n) + ' · masih bisa check-in' };
+    if (target - n <= 30 * 60000) return { tone: 'urgent', label: 'Wind-down dalam', big: fmt(target - n), mono: true, sub: joinNames(pending) + ' belum. Versi floor pun tetap menang.' };
+    if (n.getHours() >= 21 && (n.getHours() > 21 || n.getMinutes() >= 30)) return { tone: 'warm', label: 'Wind-down dalam', big: fmt(target - n), mono: true, sub: joinNames(pending) + ' belum.' };
+    return { tone: 'calm', label: 'Wind-down dalam', big: fmt(target - n), mono: true, sub: (4 - c) + ' habit lagi · layar redup 23.15' };
+  }
+  function syncRulesNow() {
+    var n = now(), mins = n.getHours() * 60 + n.getMinutes();
+    var items = document.querySelectorAll('#rulesList li');
+    var best = null, bestFrom = -1;
+    items.forEach(function (li) {
+      li.classList.remove('now');
+      var f = +li.getAttribute('data-from'), t = +li.getAttribute('data-to');
+      if (mins >= f && mins < t) { best = li; bestFrom = Infinity; }
+      else if (bestFrom < Infinity && f <= mins && f > bestFrom) { best = li; bestFrom = f; }
+    });
+    if (best) best.classList.add('now');
   }
   function renderCountdown() {
     var cd = cdInfo(), big = $('cdBig');
@@ -751,6 +808,7 @@ body{padding-top:env(safe-area-inset-top)}
     $('cdSub').querySelector('.new').textContent = cd.sub;
     var n = now();
     $('date').textContent = DAYS[n.getDay()] + ', ' + n.getDate() + ' ' + MONTHS[n.getMonth()];
+    syncRulesNow();
   }
 
   /* ───────── progress ───────── */
@@ -768,19 +826,53 @@ body{padding-top:env(safe-area-inset-top)}
 
   /* ───────── cards ───────── */
   function studyDescription() {
-    return '<details class="sq3r"><summary>Panduan SQ3R · 120 menit</summary>' +
+    return '<details class="sq3r"><summary>Panduan SQ3R · 90 menit (floor 45)</summary>' +
       '<ol>' +
         '<li><div class="sq3r-step"><strong>Survey</strong><span>5 menit</span></div><p>Tinjau struktur, topik utama, dan gambaran besar materi.</p></li>' +
         '<li><div class="sq3r-step"><strong>Question</strong><span>5 menit</span></div><p>Susun pertanyaan untuk menentukan fokus pembelajaran.</p></li>' +
-        '<li><div class="sq3r-step"><strong>Read + Critical Thinking</strong><span>60 menit</span></div><p>Pelajari materi secara mendalam, analisis informasi, dan evaluasi argumen secara kritis.</p></li>' +
-        '<li><div class="sq3r-step"><strong>Recite</strong><span>25 menit</span></div><p>Jelaskan atau tuliskan kembali pemahaman dengan kata-kata sendiri, tanpa bantuan AI.</p></li>' +
-        '<li><div class="sq3r-step"><strong>Review</strong><span>15 menit</span></div><p>Uji pemahaman, identifikasi kesalahan, dan perkuat konsep penting.</p></li>' +
-        '<li><div class="sq3r-step"><strong>Istirahat</strong><span>10 menit</span></div><p>Beristirahat sejenak untuk memulihkan fokus dan konsentrasi.</p></li>' +
-      '</ol><p class="sq3r-total"><strong>Total 120 menit</strong>110 menit belajar + 10 menit istirahat.</p></details>';
+        '<li><div class="sq3r-step"><strong>Read + Critical Thinking</strong><span>45 menit</span></div><p>Pelajari materi inti, analisis informasi, dan evaluasi argumen.</p></li>' +
+        '<li><div class="sq3r-step"><strong>Recite</strong><span>20 menit</span></div><p>Jelaskan atau tulis ulang pemahaman dengan kata-kata sendiri tanpa AI.</p></li>' +
+        '<li><div class="sq3r-step"><strong>Review</strong><span>10 menit</span></div><p>Uji pemahaman, cek celah, dan kunci konsep penting.</p></li>' +
+        '<li><div class="sq3r-step"><strong>Istirahat</strong><span>5 menit</span></div><p>Berdiri, minum air, dan jauhkan mata dari layar.</p></li>' +
+      '</ol><p class="sq3r-total"><strong>Total 90 menit</strong>85 menit fokus + 5 menit jeda. Lanjut blok kedua sore kalau masih ada energi.</p></details>';
+  }
+
+  function formatAgo(ago) {
+    var d = now(); d.setDate(d.getDate() - ago);
+    return DAYS[d.getDay()].slice(0, 3) + ', ' + d.getDate() + ' ' + SHORT_MONTHS[d.getMonth()];
+  }
+  function cardStats(idx, key) {
+    var dow = (now().getDay() + 6) % 7;
+    var total = 0, hit = 0;
+    for (var w = 0; w < WEEKS; w++) for (var r = 0; r < 7; r++) {
+      var ago = (WEEKS - 1 - w) * 7 + (dow - r);
+      if (ago < 0) continue;
+      total++;
+      if (ago === 0 ? S.done[key] : wasDone(idx, ago)) hit++;
+    }
+    return { hit: hit, total: total, pct: total ? Math.round(hit * 100 / total) : 0 };
+  }
+  function monthRowHTML(dow) {
+    var out = [], lastM = -1, lastCol = -4;
+    for (var w = 0; w < WEEKS; w++) {
+      var ago = (WEEKS - 1 - w) * 7 + dow;
+      var d = now(); d.setDate(d.getDate() - Math.max(0, ago));
+      var m = d.getMonth();
+      var label = '';
+      if (m !== lastM && w - lastCol >= 3 && w < WEEKS - 1) {
+        label = SHORT_MONTHS[m];
+        lastCol = w;
+      }
+      lastM = m;
+      out.push('<span>' + label + '</span>');
+    }
+    return out.join('');
   }
 
   function renderCards() {
     var dow = (now().getDay() + 6) % 7; /* Senin = 0 */
+    var months = monthRowHTML(dow);
+    var dayLabels = '<span>S</span><span></span><span>R</span><span></span><span>J</span><span></span><span></span>';
     $('cards').innerHTML = HABITS.map(function (h, idx) {
       var cells = '';
       for (var w = 0; w < WEEKS; w++) for (var r = 0; r < 7; r++) {
@@ -790,9 +882,9 @@ body{padding-top:env(safe-area-inset-top)}
         else if (ago === 1) cls += ' yest';
         else if (wasDone(idx, ago)) cls += ' on';
         /* light-up sweep starts under the button (right) and runs left */
-        cells += '<div class="' + cls + '" style="--wd:' + ((WEEKS - 1 - w) * 8 + r * 4) + 'ms"></div>';
+        cells += '<div class="' + cls + '" data-ago="' + ago + '" style="--wd:' + ((WEEKS - 1 - w) * 6 + r * 3) + 'ms"></div>';
       }
-      return '<section class="card" data-key="' + h.key + '" style="' + colorVars(h.color) + '">' +
+      return '<section class="card" data-key="' + h.key + '" style="' + colorVars(h.color) + ';--w:' + WEEKS + '">' +
         '<div class="head">' +
           '<div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + h.icon + '"/></svg></div>' +
           '<div class="meta"><div class="nm"><span class="name disp">' + h.name + '</span>' + (h.time ? '<span class="time">' + h.time + '</span>' : '') + '<span class="badge">Selesai</span></div>' +
@@ -814,8 +906,12 @@ body{padding-top:env(safe-area-inset-top)}
           '</div>' +
         '</div>' +
         (h.key === 'study' ? studyDescription() : '') +
-        '<div class="grid" aria-hidden="true">' + cells + '</div>' +
-        '<div class="foot"><span>18 minggu terakhir</span>' +
+        '<div class="hm-wrap">' +
+          '<div class="hm-top" aria-hidden="true"><span></span><div class="hm-months">' + months + '</div></div>' +
+          '<div class="hm-body"><div class="hm-days" aria-hidden="true">' + dayLabels + '</div><div class="grid" role="img" aria-label="Heatmap ' + WEEKS + ' minggu ' + h.name + '">' + cells + '</div></div>' +
+          '<div class="hm-meta"><span class="hm-tip">Ketuk kotak untuk lihat tanggal</span><span class="hm-legend" aria-hidden="true"><span>Kosong</span><span class="hm-sw"></span><span class="hm-sw on"></span><span>Selesai</span></span></div>' +
+        '</div>' +
+        '<div class="foot"><span class="foot-stat"></span>' +
           '<button class="iconbtn" type="button" aria-label="Opsi ' + h.name + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>' +
         '</div>' +
         '<div class="menu"></div>' +
@@ -825,11 +921,13 @@ body{padding-top:env(safe-area-inset-top)}
   }
 
   function syncCard(key) {
-    var card = cardEl(key), h = HABITS[idxOf(key)], done = !!S.done[key];
+    var card = cardEl(key), idx = idxOf(key), h = HABITS[idx], done = !!S.done[key];
     card.classList.toggle('done', done);
     card.classList.toggle('menu-open', S.menu === key);
     card.querySelector('.hold').setAttribute('aria-label', done ? h.name + ' sudah selesai hari ini' : 'Tahan untuk check-in ' + h.name);
     card.querySelector('.cell.yest').classList.toggle('on', !!S.yest[key]);
+    var st = cardStats(idx, key);
+    card.querySelector('.foot-stat').innerHTML = WEEKS + ' minggu · <strong>' + st.hit + '/' + st.total + '</strong> hari (' + st.pct + '%)';
     card.querySelector('.menu').innerHTML =
       (done ? '<button class="ghost" type="button" data-act="undo">Batalkan hari ini</button>' : '') +
       '<button class="ghost" type="button" data-act="yest">' + (S.yest[key] ? 'Batalkan kemarin' : 'Tandai kemarin selesai') + '</button>';
@@ -960,28 +1058,154 @@ body{padding-top:env(safe-area-inset-top)}
     app.classList.add('celebrating');
     if (via !== 'capture') {
       haptic('done');
-      chime(idxOf(key));
+      chime(idxOf(key), count() === HABITS.length);
       celebT = setTimeout(endCelebration, lead + CELEBRATION);
     }
   }
 
-  /* hold sound: a soft tone that rises in pitch and swells while the ring charges */
-  var holdSnd = null;
-  function holdSoundStart(i) {
+  /* ───────── Web Audio: warm marimba/bell synthesis + soft room reverb ───────── */
+  var SOUND_KEY = 'showup.sound.v1';
+  var muted = lsGet(SOUND_KEY, false) === true;
+  var ac = null, masterBus = null, reverbSend = null, holdSnd = null;
+
+  function renderSoundBtn() {
+    var b = $('sndBtn'); if (!b) return;
+    b.classList.toggle('muted', muted);
+    b.setAttribute('aria-label', muted ? 'Suara efek mati' : 'Suara efek aktif');
+    b.setAttribute('aria-pressed', muted ? 'false' : 'true');
+    b.innerHTML = muted
+      ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>'
+      : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  }
+
+  function ensureAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    if (!ac) {
+      ac = new AC();
+      var comp = ac.createDynamicsCompressor();
+      comp.threshold.value = -16; comp.knee.value = 18; comp.ratio.value = 4;
+      comp.attack.value = 0.004; comp.release.value = 0.16;
+      masterBus = ac.createGain();
+      masterBus.gain.value = 0.9;
+      masterBus.connect(comp); comp.connect(ac.destination);
+
+      /* soft synthetic room impulse (1.35s stereo warm tail) */
+      try {
+        var len = Math.floor(ac.sampleRate * 1.35);
+        var buf = ac.createBuffer(2, len, ac.sampleRate);
+        for (var ch = 0; ch < 2; ch++) {
+          var data = buf.getChannelData(ch);
+          for (var i = 0; i < len; i++) {
+            var env = Math.pow(1 - i / len, 2.8);
+            data[i] = (Math.random() * 2 - 1) * env * 0.45;
+          }
+        }
+        var conv = ac.createConvolver(); conv.buffer = buf;
+        var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3400;
+        reverbSend = ac.createGain(); reverbSend.gain.value = 0.24;
+        reverbSend.connect(conv); conv.connect(lp); lp.connect(masterBus);
+      } catch (e) { reverbSend = null; }
+    }
+    if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+    return ac;
+  }
+
+  /* warm harmonic bell / marimba voice with soft attack and filtered overtone */
+  function playBell(ctx, freq, at, dur, peak, bright) {
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.linearRampToValueAtTime(peak, at + 0.009);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+
+    var lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(Math.min(7200, freq * (bright || 4.2)), at);
+    lp.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.4), at + dur * 0.85);
+
+    var o1 = ctx.createOscillator();
+    o1.type = 'sine';
+    o1.frequency.setValueAtTime(freq * 1.006, at);
+    o1.frequency.exponentialRampToValueAtTime(freq, at + 0.028);
+
+    var o2 = ctx.createOscillator(), g2 = ctx.createGain();
+    o2.type = 'triangle';
+    o2.frequency.setValueAtTime(freq * 2, at);
+    g2.gain.setValueAtTime(0.26, at);
+    g2.gain.exponentialRampToValueAtTime(0.001, at + dur * 0.42);
+
+    var o3 = ctx.createOscillator(), g3 = ctx.createGain();
+    o3.type = 'sine';
+    o3.frequency.setValueAtTime(freq * 3, at);
+    g3.gain.setValueAtTime(0.09, at);
+    g3.gain.exponentialRampToValueAtTime(0.001, at + dur * 0.2);
+
+    o1.connect(lp);
+    o2.connect(g2); g2.connect(lp);
+    o3.connect(g3); g3.connect(lp);
+    lp.connect(g);
+    g.connect(masterBus);
+    if (reverbSend) g.connect(reverbSend);
+
+    var end = at + dur + 0.06;
+    o1.start(at); o2.start(at); o3.start(at);
+    o1.stop(end); o2.stop(end); o3.stop(end);
+  }
+
+  /* tactile lock-in thump + subtle glassy tick when hold hits 100% */
+  function playPop(ctx, freq, at) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(155, at);
+    o.frequency.exponentialRampToValueAtTime(58, at + 0.11);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.linearRampToValueAtTime(0.24, at + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.14);
+    o.connect(g); g.connect(masterBus);
+    o.start(at); o.stop(at + 0.16);
+
+    playBell(ctx, freq * 2, at, 0.22, 0.075, 5.5);
+  }
+
+  /* gentle filtered air shimmer for the stage ignition burst */
+  function playBloom(ctx, at, dur) {
     try {
-      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      ac = ac || new AC();
-      if (ac.state === 'suspended') ac.resume();
+      var len = Math.floor(ctx.sampleRate * dur);
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      var src = ctx.createBufferSource(); src.buffer = buf;
+      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.4;
+      bp.frequency.setValueAtTime(900, at);
+      bp.frequency.exponentialRampToValueAtTime(3200, at + dur * 0.45);
+      bp.frequency.exponentialRampToValueAtTime(1400, at + dur);
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.linearRampToValueAtTime(0.032, at + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      src.connect(bp); bp.connect(g); g.connect(masterBus);
+      if (reverbSend) g.connect(reverbSend);
+      src.start(at); src.stop(at + dur + 0.04);
+    } catch (e) {}
+  }
+
+  /* hold sound: smooth warm filtered swell that rises into the lock-in pop */
+  function holdSoundStart(i) {
+    if (muted) return;
+    try {
+      var ctx = ensureAudio(); if (!ctx) return;
       holdSoundStop(0.02);
-      var base = [523.25, 587.33, 659.25, 698.46][i] || 523.25, t = ac.currentTime, d = HOLD / 1000;
-      var o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+      var base = [523.25, 587.33, 659.25, 698.46][i] || 523.25, t = ctx.currentTime, d = HOLD / 1000;
+      var o = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
       o.type = 'triangle'; o2.type = 'sine';
       o.frequency.setValueAtTime(base / 2, t); o.frequency.exponentialRampToValueAtTime(base, t + d);
       o2.frequency.setValueAtTime(base / 2 * 1.5, t); o2.frequency.exponentialRampToValueAtTime(base * 1.5, t + d);
+      lp.type = 'lowpass'; lp.Q.value = 1.2;
+      lp.frequency.setValueAtTime(220, t); lp.frequency.exponentialRampToValueAtTime(1400, t + d);
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.035, t + 0.2);
-      g.gain.linearRampToValueAtTime(0.09, t + d);
-      o.connect(g); o2.connect(g); g.connect(ac.destination);
+      g.gain.exponentialRampToValueAtTime(0.03, t + 0.25);
+      g.gain.linearRampToValueAtTime(0.085, t + d);
+      o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(masterBus);
+      if (reverbSend) g.connect(reverbSend);
       o.start(t); o2.start(t);
       holdSnd = { o: o, o2: o2, g: g };
     } catch (e) {}
@@ -994,24 +1218,46 @@ body{padding-top:env(safe-area-inset-top)}
       s.g.gain.cancelScheduledValues(t);
       s.g.gain.setValueAtTime(Math.max(s.g.gain.value, 0.0001), t);
       s.g.gain.exponentialRampToValueAtTime(0.0001, t + fade);
-      s.o.stop(t + fade + 0.02); s.o2.stop(t + fade + 0.02);
+      s.o.stop(t + fade + 0.03); s.o2.stop(t + fade + 0.03);
     } catch (e) {}
   }
 
-  var ac = null;
-  function chime(i) {
+  function chime(i, isAllDone) {
+    if (muted) return;
     try {
-      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      ac = ac || new AC();
+      var ctx = ensureAudio(); if (!ctx) return;
       var base = [523.25, 587.33, 659.25, 698.46][i] || 523.25;
-      /* rising notes on the visual beats: ignite, card lights, today's cell */
-      [[0.68, 1, 'sine'], [1.64, 1.25, 'sine'], [2.32, 1.5, 'triangle']].forEach(function (n) {
-        var o = ac.createOscillator(), g = ac.createGain(), at = ac.currentTime + n[0];
-        o.type = n[2]; o.frequency.value = base * n[1];
-        g.gain.setValueAtTime(0.0001, at);
-        g.gain.exponentialRampToValueAtTime(0.14, at + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, at + 0.5);
-        o.connect(g); g.connect(ac.destination); o.start(at); o.stop(at + 0.55);
+      var t = ctx.currentTime;
+      /* t = 0.00: instant lock-in pop + crisp glassy glint (zero dead air) */
+      playPop(ctx, base, t);
+      /* t = 0.68: ignite / flood burst */
+      playBloom(ctx, t + 0.66, 0.42);
+      playBell(ctx, base, t + 0.68, 0.85, 0.12, 4.6);
+      playBell(ctx, base * 1.5, t + 0.72, 0.72, 0.055, 3.8);
+      /* t = 1.64: counter flips (2 -> 3) */
+      playBell(ctx, base * 1.25, t + 1.64, 0.68, 0.115, 4.8);
+      playBell(ctx, base * 2.5, t + 1.67, 0.42, 0.03, 5.2);
+      /* t = 2.32: today's cell fills with a resolving warm chord */
+      if (isAllDone) {
+        [1, 1.25, 1.5, 1.875, 2.25].forEach(function (ratio, k) {
+          playBell(ctx, base * ratio, t + 2.30 + k * 0.075, 1.05, k === 4 ? 0.09 : 0.08, 5.4);
+        });
+      } else {
+        playBell(ctx, base * 1.5, t + 2.32, 0.85, 0.115, 5.0);
+        playBell(ctx, base * 2, t + 2.39, 0.92, 0.085, 5.2);
+      }
+    } catch (e) {}
+  }
+
+  /* concise preview chime when testing sound */
+  function previewChime() {
+    if (muted) { muted = false; lsSet(SOUND_KEY, false); renderSoundBtn(); }
+    try {
+      var ctx = ensureAudio(); if (!ctx) return;
+      var t = ctx.currentTime, base = 523.25;
+      playPop(ctx, base, t);
+      [1, 1.25, 1.5, 2].forEach(function (r, k) {
+        playBell(ctx, base * r, t + 0.14 + k * 0.075, 0.82, k === 3 ? 0.085 : 0.095, 5.0);
       });
     } catch (e) {}
   }
@@ -1034,6 +1280,21 @@ body{padding-top:env(safe-area-inset-top)}
       if (act === 'undo') { S.done[key] = false; persist('del', key, dayKey(0)); card.classList.remove('celebrating', 'holding'); }
       if (act === 'yest') { S.yest[key] = !S.yest[key]; persist(S.yest[key] ? 'add' : 'del', key, dayKey(1)); }
       S.menu = null; syncAll();
+    });
+    var grid = card.querySelector('.grid'), tip = card.querySelector('.hm-tip');
+    function showCellTip(cell) {
+      if (!cell || !cell.classList.contains('cell') || cell.classList.contains('future')) return;
+      var ago = +cell.getAttribute('data-ago'), idx = idxOf(key);
+      var ok = ago === 0 ? !!S.done[key] : (ago === 1 ? !!S.yest[key] : wasDone(idx, ago));
+      card.querySelectorAll('.cell.picked').forEach(function (c) { c.classList.remove('picked'); });
+      cell.classList.add('picked');
+      tip.textContent = (ago === 0 ? 'Hari ini · ' : (ago === 1 ? 'Kemarin · ' : '')) + formatAgo(ago) + (ok ? ' · Selesai' : ' · Belum');
+    }
+    grid.addEventListener('click', function (e) { showCellTip(e.target); });
+    grid.addEventListener('mouseover', function (e) { if (window.matchMedia('(hover:hover)').matches) showCellTip(e.target); });
+    grid.addEventListener('mouseleave', function () {
+      card.querySelectorAll('.cell.picked').forEach(function (c) { c.classList.remove('picked'); });
+      tip.textContent = 'Ketuk kotak untuk lihat tanggal';
     });
   }
 
@@ -1059,6 +1320,12 @@ body{padding-top:env(safe-area-inset-top)}
   });
 
   /* ───────── boot ───────── */
+  renderSoundBtn();
+  $('sndBtn').addEventListener('click', function () {
+    muted = !muted; lsSet(SOUND_KEY, muted); renderSoundBtn();
+    if (!muted) previewChime();
+  });
+  $('testSndBtn').addEventListener('click', previewChime);
   renderSegs();
   setupHaptics();
   if (LIVE) { rows = lsGet(CACHE, {}); derive(); }

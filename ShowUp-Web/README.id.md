@@ -27,17 +27,18 @@ ShowUp berjalan di browser HP maupun laptop, dapat dipasang di Home Screen sebag
 
 | Kebiasaan | Target harian |
 |---|---|
-| **Study** | Aku akan belajar selama 2 jam pukul 08.00 pagi di meja kos |
-| **Read** | Aku akan membaca buku minimal 20 halaman pukul 21.00 malam di bedku, setelah membaca buku aku langsung skincare-an dan langsung tidur |
-| **Wake Early** | Aku akan bangun maksimal pukul 06.00 pagi. Setelah bangun, aku langsung minum dan melipat selimut ku setelah itu aku langsung mandi |
-| **English** | Aku akan latihan bahasa Inggris selama 30 menit pukul 17.00 sore di mejaku, setelah itu aku langsung mandi |
+| **Study** | Blok fokus 90 menit pukul 09.30 (atau 14.00). Hari capek cukup 45 menit, yang penting muncul. |
+| **Read** | Baca buku 10-20 halaman saat wind-down sebelum tidur (00.00). Hari capek cukup 5 halaman. |
+| **Wake** | Bangun 07.30-08.00, kena cahaya matahari 10 menit, minum air, lalu langsung sarapan. |
+| **English** | Latihan bahasa Inggris 20-30 menit sore (16.00) biar tetap aktif dan menjauh dari kasur. |
 
 ## Fitur
 
 - **Tahan untuk check-in.** Ring terisi selama 3,4 detik: tombol tertekan, busur terisi dengan ujung yang menyala, titik-titik cahaya terhisap masuk, dan tombol bergetar halus di saat-saat terakhir, diiringi nada lembut yang makin tinggi. Jika dilepas sebelum penuh, semuanya kembali dan tidak ada yang tersimpan.
 - **Perayaan yang menampilkan hasil.** Tombol yang ditekan naik ke tengah layar, menyala, lalu hasilnya muncul di bawahnya: jumlah hari ini (misalnya 2/4 → 3/4) dan tujuh hari terakhir, dengan hari ini terisi paling akhir. Setelah itu tombol kembali ke kartunya.
-- **Konsistensi, bukan streak.** Setiap kebiasaan memiliki heatmap 18 minggu. Hari yang terlewat hanya berupa satu kotak kosong, bukan penghitung yang kembali ke nol.
-- **Tenggat pribadi.** Header menghitung mundur ke pukul 22.00, waktu layar mati. Tampilannya menghangat mulai 20.00 bila masih ada yang belum selesai, menjadi mendesak pada 30 menit terakhir, dan berganti menjadi "Sampai besok" setelahnya. Pergantian hari kalender tetap pukul 00.00 waktu lokal.
+- **Konsistensi, bukan streak.** Setiap kebiasaan memiliki heatmap padat 26 minggu dengan label bulan/hari, tooltip tanggal, dan persentase konsistensi. Hari yang terlewat hanya berupa satu kotak kosong, bukan penghitung yang kembali ke nol.
+- **Tenggat pribadi.** Header menghitung mundur ke pukul 23.15, waktu wind-down sebelum tidur 00.00-00.30. Tampilannya menghangat mulai 21.30 bila masih ada yang belum selesai, menjadi mendesak pada 30 menit terakhir, dan berganti menjadi "Wind-down. Sampai besok." setelahnya. Pergantian hari kalender tetap pukul 00.00 waktu lokal.
+- **Efek suara Web Audio berlapis.** Suara *hold* memakai filter lembut yang naik perlahan; saat penuh ada *lock-in pop* instan tanpa jeda, *bell/marimba* hangat dengan reverb ruangan sintetis, serta *arpeggio* khusus saat 4/4 selesai. Dilengkapi tombol mute di header dan "Tes suara" di bawah.
 - **HP dan laptop, satu sumber data.** PWA yang dapat dipasang dengan cache app shell. Setiap perubahan disimpan ke antrean lokal terlebih dahulu dan disinkronkan ketika koneksi tersedia.
 - **Privat sejak awal.** Masuk sekali per perangkat dengan GitHub atau kode/link dari email, setelah itu sesi tetap aktif. Row Level Security membatasi setiap baris data hanya untuk pemiliknya.
 - **Getaran bila platform mendukung.** `navigator.vibrate` di Android dan teknik haptic switch iOS 18 di Safari, keduanya bersifat best-effort.
@@ -69,7 +70,7 @@ Pilihan-pilihan ini mencerminkan preferensi pribadi dan diambil dengan sengaja:
 - **Tidak ada angka streak di mana pun.** Streak memotivasi lewat rasa takut kehilangan, yang membuat satu hari terlewat terasa seperti alasan untuk menyerah, terutama untuk kebiasaan yang pribadi. Heatmap menghargai konsistensi jangka panjang.
 - **Kebiasaan tetap.** Lebih sedikit keputusan berarti lebih sedikit hambatan. Aplikasi ini adalah alat komitmen, bukan perencana.
 - **Menahan lama, bukan sekadar mengetuk.** Check-in seharusnya terasa seperti ritual kecil dan tidak pernah terjadi tanpa sengaja.
-- **Tenggatnya 22.00, bukan tengah malam.** Layar dimatikan pukul 22.00 untuk menjaga jam tidur 23.00 dan bangun 06.00, sehingga aplikasi mengingatkan sebelum waktu itu dan mundur setelahnya.
+- **Tenggatnya 23.15, bukan tengah malam.** Layar diredupkan pukul 23.15 untuk menjaga jam tidur 00.00-00.30 dan bangun 07.30-08.00, sehingga aplikasi mengingatkan sebelum waktu itu dan mundur setelahnya.
 - **"Eat the Frog first."** Pengingat tetap untuk mengerjakan hal paling berat lebih dulu.
 - **Tampilan gelap, satu warna per kebiasaan.** Warna harus didapat: kebiasaan yang belum selesai hari ini tampil redup dan baru menyala penuh setelah check-in.
 

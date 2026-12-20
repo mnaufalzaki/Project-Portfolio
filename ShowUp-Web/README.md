@@ -27,17 +27,18 @@ It runs in the browser on a phone or a laptop, installs to the home screen as a 
 
 | Habit | Daily target |
 |---|---|
-| **Study** | Study for 2 hours at 08:00 at my desk |
-| **Read** | Read at least 20 pages at 21:00 in bed, then do skincare and go straight to sleep |
-| **Wake Early** | Wake up by 06:00, then immediately drink water and shower |
-| **English** | Practice English for 30 minutes at 17:00 at my desk, then shower |
+| **Study** | 90-minute focus block at 09:30 (or 14:00). 45-minute floor on tired days. |
+| **Read** | Read 10-20 pages during wind-down before sleep (00:00). 5-page floor on tired days. |
+| **Wake** | Wake between 07:30-08:00, get 10 min of daylight, drink water, then have breakfast. |
+| **English** | Practice English for 20-30 min at 16:00 to stay active and avoid afternoon naps. |
 
 ## Features
 
 - **Hold to check in.** The ring charges over 3.4 seconds: the button compresses, the arc fills with a bright leading tip, specks gather in, and the last moments tremble, while a soft tone rises in pitch. Releasing early rewinds and records nothing.
 - **A celebration with a result.** The pressed button lifts to centre stage, lights up, and the outcome lands beneath it: the day's count (for example 2/4 → 3/4) and the last seven days, with today filling in last. Then it flies home.
-- **Consistency instead of streaks.** Each habit shows an 18-week heatmap. A missed day is one empty square, not a counter reset to zero.
-- **A personal deadline.** The header counts down to 21:00, the "devices off" time. It warms from 19:00 when something is still open, turns urgent in the last 30 minutes, and switches to a calm "see you tomorrow" afterwards. The calendar day still rolls over at 00:00 local time.
+- **Consistency instead of streaks.** Each habit shows a dense 26-week heatmap with month/day labels, date tooltips, and consistency percentage. A missed day is one empty square, not a counter reset to zero.
+- **A personal deadline.** The header counts down to 23:15, the wind-down time before a 00:00-00:30 bedtime. It warms from 21:30 when something is still open, turns urgent in the last 30 minutes, and switches to a calm "see you tomorrow" afterwards. The calendar day still rolls over at 00:00 local time.
+- **Layered Web Audio sound effects.** Smooth filtered rising swell during the hold, instant lock-in pop with zero silence gap at 100%, warm marimba/bell synthesis through a synthetic room reverb, and a special ascending chord on 4/4 completion. Includes a header mute toggle and a "Tes suara" preview button.
 - **Phone and laptop, one source of truth.** Installable PWA with an app-shell cache. Every change is written to a local queue first and synced when a connection is available.
 - **Private by design.** One sign-in per device with GitHub or an email code/link, after which the session persists. Row Level Security limits every row to its owner.
 - **Haptics where the platform allows.** `navigator.vibrate` on Android and the iOS 18 switch-haptic technique in Safari, both best-effort.
@@ -69,7 +70,7 @@ These choices reflect personal preference and were made deliberately:
 - **No streak counter anywhere.** Streaks motivate through loss aversion, which turns one missed day into a reason to quit, especially for a private habit. A heatmap rewards the long run.
 - **Fixed habits.** Fewer decisions means less friction. The app is a commitment device, not a planner.
 - **A long hold instead of a tap.** Checking in should feel like a small ritual and should never happen by accident.
-- **The deadline is 21:00, not midnight.** Devices go off at 21:00 to protect the 22:00 bedtime and 05:00 wake-up, so the app nudges you before then and steps back afterwards.
+- **The deadline is 23:15, not midnight.** Devices wind down at 23:15 to protect a 00:00-00:30 bedtime and 07:30-08:00 wake-up, so the app nudges you before then and steps back afterwards.
 - **"Eat the Frog first."** A standing reminder to do the hardest thing early in the day.
 - **Dark interface, one colour per habit.** Colour is earned: a habit that is not done today is shown dimmed and becomes fully lit when you check in.
 
