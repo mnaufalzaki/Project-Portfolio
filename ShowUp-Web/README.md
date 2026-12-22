@@ -27,7 +27,7 @@ It runs in the browser on a phone or a laptop, installs to the home screen as a 
 
 | Habit | Daily target |
 |---|---|
-| **Study** | 90-minute focus block at 09:30 (or 14:00). 45-minute floor on tired days. |
+| **Study** | 90-minute focus block starting 30-45 min after waking (latest 09:30 or 14:00). 45-minute floor on tired days. |
 | **Read** | Read 10-20 pages during wind-down before sleep (00:00). 5-page floor on tired days. |
 | **Wake** | Wake between 07:30-08:00, get 10 min of daylight, drink water, then freshen up (breakfast optional). |
 | **English** | Practice English for 20-30 min at 16:00 to stay active and avoid afternoon naps. |

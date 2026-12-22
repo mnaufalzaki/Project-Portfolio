@@ -472,7 +472,7 @@ body{padding-top:env(safe-area-inset-top)}
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#86EFAC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4.4 0-8-2.7-8-6 0-1.8 1-3.4 2.6-4.5A3 3 0 1 1 11 6.2c.3 0 .7-.2 1-.2s.7.1 1 .2a3 3 0 1 1 4.4 3.3C19 10.6 20 12.2 20 14c0 3.3-3.6 6-8 6Z M9 14.5c1.6 1 4.4 1 6 0"/></svg>
     <div style="display:flex;flex-direction:column;gap:1px">
       <div class="frog-t disp">Eat the Frog first.</div>
-      <div class="frog-s">Kerjakan yang paling berat di jam emasmu (09.30 / 14.00).</div>
+      <div class="frog-s">Kerjakan yang paling berat 30-45 mnt setelah bangun (atau 14.00).</div>
     </div>
   </div>
 
@@ -480,8 +480,8 @@ body{padding-top:env(safe-area-inset-top)}
     <h2 class="disp">Aturan praktis</h2>
     <ul id="rulesList">
       <li data-from="450" data-to="480"><span class="rt">07.30</span><span class="r-txt">Bangun + cahaya matahari<span class="r-note">Target 07.30-08.00, 10 mnt kena terang & minum air</span></span></li>
-      <li data-from="480" data-to="570"><span class="rt">08.00</span><span class="r-txt">Pemanasan ringan<span class="r-note">Cukup minum air, sarapan opsional kalau ada</span></span></li>
-      <li data-from="570" data-to="660"><span class="rt">09.30</span><span class="r-txt">Blok Fokus 1 · 90 mnt<span class="r-note">Opsional geser ke 14.00 · floor hari capek 45 mnt</span></span></li>
+      <li data-from="480" data-to="510"><span class="rt">08.00</span><span class="r-txt">Pemanasan ringan<span class="r-note">Minum air & siapkan materi (sarapan opsional)</span></span></li>
+      <li data-from="510" data-to="630"><span class="rt">08.30</span><span class="r-txt">Blok Fokus 1 · 90 mnt<span class="r-note">30-45 mnt setelah bangun (maks 09.30 / 14.00) · floor 45 mnt</span></span></li>
       <li data-from="780" data-to="840"><span class="rt">13.00</span><span class="r-txt">Makan siang · stop kafein 14.00<span class="r-note">Jangan molor lewat jam 14.00</span></span></li>
       <li data-from="960" data-to="1050"><span class="rt">16.00</span><span class="r-txt">Jangkar anti-kasur<span class="r-note">Stop tidur sore 16-19 · keluar 20-30 mnt</span></span></li>
       <li data-from="1170" data-to="1200"><span class="rt">19.30</span><span class="r-txt">Makan malam</span></li>
@@ -536,7 +536,7 @@ body{padding-top:env(safe-area-inset-top)}
 (function () {
   'use strict';
   var HABITS = [
-    { key: 'study', name: 'Study', time: '09.30', desc: 'Blok fokus 90 menit pukul 09.30 (atau 14.00). Hari capek cukup 45 menit, yang penting muncul.', p: 0.74, color: '#A78BFA',
+    { key: 'study', name: 'Study', time: '+45m', desc: 'Blok fokus 90 menit, mulai 30-45 mnt setelah bangun (maks 09.30 atau 14.00). Hari capek cukup 45 menit.', p: 0.74, color: '#A78BFA',
       icon: 'M22 10 12 5 2 10l10 5 10-5Z M6 12v5c3 3 9 3 12 0v-5' },
     { key: 'read', name: 'Read', time: '23.15', desc: 'Baca buku 10-20 halaman saat wind-down sebelum tidur (00.00). Hari capek cukup 5 halaman.', p: 0.58, color: '#60A5FA',
       icon: 'M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z' },
