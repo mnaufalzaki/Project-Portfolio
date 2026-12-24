@@ -121,6 +121,22 @@ body{padding-top:env(safe-area-inset-top)}
 .rules-foot{margin:0;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;line-height:1.45;color:#8B8B98}
 .rules-foot strong{color:#C9C9D3;font-weight:600}
 
+/* catatan */
+.notes{border-radius:22px;background:#14141A;border:1px solid rgba(255,255,255,.06);padding:16px;display:flex;flex-direction:column;gap:14px}
+.notes-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.notes h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-0.01em}
+.notes-sub{font-size:12px;color:#6E6E7A}
+.notes-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.note-item{display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)}
+.note-item:first-child{padding-top:0;border-top:0}
+.note-head{display:flex;align-items:center;gap:10px}
+.note-num{flex-shrink:0;min-width:26px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#EDEDF2;background:rgba(255,255,255,.07)}
+.note-title{margin:0;font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-0.01em;color:#F4F4F7}
+.note-item p{margin:0;font-size:13px;line-height:1.5;color:#A1A1AE}
+.note-item ul{margin:2px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:5px}
+.note-item li{font-size:13px;line-height:1.48;color:#B4B4BF}
+.note-item li::marker{color:#6E6E7A}
+
 /* SQ3R reference, tucked into the Study card */
 .sq3r{border-top:1px solid rgba(255,255,255,.07)}
 .sq3r summary{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--c);font-size:13px;font-weight:600;cursor:pointer;list-style:none}
@@ -510,6 +526,65 @@ body{padding-top:env(safe-area-inset-top)}
     <div class="sync" id="sync" role="status"></div>
     <button class="linkbtn" type="button" id="logoutBtn" hidden style="align-self:center">Keluar</button>
   </div>
+
+  <section class="notes" aria-label="Notes">
+    <div class="notes-head">
+      <h2 class="disp">Notes</h2>
+      <span class="notes-sub">Prinsip & arah</span>
+    </div>
+    <ol class="notes-list">
+      <li class="note-item">
+        <div class="note-head">
+          <span class="note-num">01</span>
+          <h3 class="note-title">Stop Menebak g, Ganti dengan Skor Pasar Nyata</h3>
+        </div>
+        <p>Aku tidak akan membuang waktu mencari tahu angka IQ atau mengasihani diri soal batas bawaan. Aku cuma mengukur angka yang benar-benar laku dan langsung memberi petunjuk perbaikan: skor latihan TOEFL ITP, hasil case interview, IPK, dan respons lamaran PKL/beasiswa.</p>
+      </li>
+      <li class="note-item">
+        <div class="note-head">
+          <span class="note-num">02</span>
+          <h3 class="note-title">Kunci "Perawatan Hardware" (Anti-Throttling)</h3>
+        </div>
+        <p>Karena hardware otak tidak bisa diganti, aku pastikan mesin yang ada selalu berjalan di kapasitas penuh:</p>
+        <ul>
+          <li>tidur konsisten sekitar 7 sampai 8 jam,</li>
+          <li>pertahankan gym rutin yang sudah jalan,</li>
+          <li>biasakan 1 blok fokus tunggal per hari tanpa notifikasi HP. Langkah ini kecil, tapi langsung menaikkan daya tangkap untuk semua bidang sekaligus.</li>
+        </ul>
+      </li>
+      <li class="note-item">
+        <div class="note-head">
+          <span class="note-num">03</span>
+          <h3 class="note-title">Mainkan Strategi Skill Stacking, Bukan Adu Satu Bidang Sempit</h3>
+        </div>
+        <p>Dari Macnamara dkk. (2014), bertaruh pada satu keahlian sempit di dunia profesi itu berisiko dan pengembaliannya kecil. Jadi aku bakal mengunci tiga kartu saling melengkapi yang terus menumpuk Gc:</p>
+        <ul>
+          <li>Bahasa Inggris aktif + TOEFL ITP 540+ (tiket utama exchange, MNC, dan S2).</li>
+          <li>Bisnis × Teknologi/Data (SAP, analisis bisnis, dan workflow AI seperti cara memotong PDF kemarin).</li>
+          <li>Pengalaman nyata di ruangan berstandar tinggi (PKL, proyek terukur, dan komunikasi lisan yang ringkas).</li>
+        </ul>
+      </li>
+      <li class="note-item">
+        <div class="note-head">
+          <span class="note-num">04</span>
+          <h3 class="note-title">Ubah Belajar Jadi Siklus Deliberate Practice (Tambah Pengulangan, Bukan Jam Pasif)</h3>
+        </div>
+        <p>Untuk sisa liburan ini:</p>
+        <ul>
+          <li>Harian (45 sampai 90 menit tajam): kerjakan soal dengan timer → cek kunci → catat Error Log → tutup dengan 5 soal drill khusus di pola yang salah.</li>
+          <li>Mingguan (1 kali simulasi penuh ~2 jam): Listening YouTube (50 soal) + Structure dan Reading dari PDF Longman, lalu konversi pakai tabel skor.</li>
+          <li>Kalau satu pola grammar atau materi terasa lambat nempel, aku tidak menganggap diriku bodoh. Aku langsung menggandakan jumlah siklus latihan aktifnya di pola itu sampai otomatis.</li>
+        </ul>
+      </li>
+      <li class="note-item">
+        <div class="note-head">
+          <span class="note-num">05</span>
+          <h3 class="note-title">Pilih Ruangan yang Menaikkan Standar (Social Sorting)</h3>
+        </div>
+        <p>Temuan Plomin &amp; Deary (2015) soal kuatnya efek lingkungan pendidikan dan pergaulan mengingatkan satu hal praktis: siapa yang sering duduk di sebelahmu sangat menentukan kecepatan belajarmu. Jadi setiap memilih tempat PKL, program exchange, komunitas, atau target S2 nanti, aku memprioritaskan tempat dengan mentor tajam, rekan kerja kompeten, dan eksposur internasional walaupun persaingannya lebih berat.</p>
+      </li>
+    </ol>
+  </section>
 
   <div class="stage" id="stage" aria-hidden="true">
     <div class="scrim"></div>
